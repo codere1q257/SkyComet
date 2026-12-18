@@ -29,6 +29,7 @@ if (-not (Test-Path $getpip)) { Invoke-WebRequest 'https://bootstrap.pypa.io/get
 if ($LASTEXITCODE) { throw 'pip kurulamadı' }
 
 Write-Host '3/5 Bağımlılıklar kuruluyor'
+& "$build\python\python.exe" -m pip install --no-warn-script-location -q setuptools wheel
 & "$build\python\python.exe" -m pip install --no-warn-script-location -q -r "$root\requirements.txt"
 if ($LASTEXITCODE) { throw 'bağımlılıklar kurulamadı' }
 
