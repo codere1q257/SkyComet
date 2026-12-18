@@ -1,0 +1,45 @@
+name: Sürüm paketi
+# v1.2.3 etiketi itilince gömülü Python'lu Windows paketini yapar ve GitHub sürümüne ekler.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  paket:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testler
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python -m pip install -r requirements.txt pytest
+          python -m pytest -q
+      - name: Paketle (gömülü Python)
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File tools\paketle.ps1
+      - name: Kaynak kanıtı (build provenance)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/*.zip
+      - name: GitHub sürümü
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.zip
+            dist/*.sha256
+          generate_release_notes: true
+      - name: Yapıt
+        uses: actions/upload-artifact@v4
+        with:
+          name: SkyComet-windows
+          path: dist/*

@@ -1,0 +1,22 @@
+name: Hata bildir
+description: SkyComet'te bir şey beklendiği gibi çalışmadı
+labels: [hata]
+body:
+  - type: textarea
+    id: ne
+    attributes:
+      label: Ne oldu?
+      description: Ne istedin, ne oldu, ne bekliyordun?
+    validations:
+      required: true
+  - type: dropdown
+    id: motor
+    attributes:
+      label: Yapay zekâ
+      options: [Gemini (tarayıcı), GitHub Models, Gemini API, Bilmiyorum]
+  - type: textarea
+    id: kayit
+    attributes:
+      label: Kayıt
+      description: "~/.skycomet/sunucu.log içinden ilgili satırlar (parola ya da anahtar varsa sil)"
+      render: text

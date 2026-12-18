@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyComet</title>
+<link rel="icon" href="/web/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/web/app.css">
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="grain"></div>
+<div id="glow"></div>
+
+<!-- Açılış -->
+<section id="boot">
+  <canvas id="bootfx"></canvas>
+  <div class="boot-text">
+    <div class="boot-sub" id="bootSub"></div>
+    <ul class="boot-checks" id="bootChecks"></ul>
+  </div>
+  <button class="boot-skip" id="bootSkip">GEÇ</button>
+</section>
+
+<div id="app" class="hidden">
+  <aside id="side">
+    <div class="brand">
+      <img src="/web/ikon.svg" alt="SkyComet">
+      <div><b>SKYCOMET</b><small id="ver">v1</small></div>
+    </div>
+    <button class="btn-new" id="newChat"><i data-icon="plus"></i> Yeni görev <kbd>Ctrl N</kbd></button>
+    <div class="side-title">Görevler</div>
+    <nav id="chats"></nav>
+    <div class="side-foot">
+      <button data-panel="hafiza" title="Hafıza"><i data-icon="brain"></i><span>Hafıza</span></button>
+      <button data-panel="kasa" title="Gizli kasa"><i data-icon="lock"></i><span>Kasa</span></button>
+      <button data-panel="uzaktan" title="Uzaktan"><i data-icon="satellite"></i><span>Uzaktan</span></button>
+      <button data-panel="ayarlar" title="Ayarlar"><i data-icon="gear"></i><span>Ayarlar</span></button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header id="top">
+      <button id="menuBtn" class="icon-btn" title="Menü"><i data-icon="menu"></i></button>
+      <canvas id="avatar" width="96" height="96"></canvas>
+      <div class="top-title">
+        <b id="chatTitle">SkyComet</b>
+        <span id="stateText">HAZIR</span>
+      </div>
+      <div class="pills">
+        <button class="pill" id="enginePill" title="Yapay zekâ"><i class="dot"></i><span>Gemini</span></button>
+        <button class="pill" id="modePill" title="Çalışma modu (Ctrl M)"><i data-icon="shield" data-size="15"></i><span>Normal</span></button>
+        <button class="pill" id="remotePill" title="Uzaktan bağlantı"><i data-icon="satellite" data-size="15"></i><span>Kapalı</span></button>
+        <button class="pill ghost" id="paletteBtn" title="Komut paleti"><i data-icon="command" data-size="15"></i><kbd>Ctrl K</kbd></button>
+      </div>
+    </header>
+
+    <section id="stream">
+      <div id="hero">
+        <canvas id="heroComet" width="560" height="340"></canvas>
+        <h1 class="title" data-text="SKYCOMET">SKYCOMET</h1>
+        <p class="tagline">Yaz ya da söyle. Kodu yazar, çalıştırır, doğrular.</p>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div id="log"></div>
+    </section>
+
+    <footer id="composer">
+      <div id="attachments"></div>
+      <div id="interim"></div>
+      <div class="box">
+        <button class="icon-btn" id="attachBtn" title="Resim ekle"><i data-icon="clip"></i></button>
+        <button class="icon-btn" id="shotBtn" title="Ekran görüntüsü ekle"><i data-icon="screen"></i></button>
+        <textarea id="input" rows="1" placeholder="Görevi yaz…  Enter gönderir · Shift+Enter yeni satır"></textarea>
+        <button class="mic" id="micBtn" title="Sesli konuş (Ctrl Boşluk)"><span class="ring"></span><i data-icon="mic"></i></button>
+        <button class="send" id="sendBtn" title="Gönder"><i data-icon="send"></i></button>
+        <button class="stop hidden" id="stopBtn" title="Durdur (Esc)"><i data-icon="stop"></i></button>
+      </div>
+      <div class="hint"><span id="liveToggle" class="toggle" title="Canlı konuşma: yanıt okununca yeniden dinler"><i data-icon="live" data-size="13"></i> Canlı konuşma</span><span id="footInfo"></span></div>
+      <input type="file" id="fileIn" accept="image/*" multiple hidden>
+    </footer>
+  </main>
+</div>
+
+<div id="panel" class="hidden"><div class="panel-card"><button class="close" id="panelClose"><i data-icon="close"></i></button><div id="panelBody"></div></div></div>
+<div id="palette" class="hidden"><div class="pal-card"><input id="palInput" placeholder="Komut ara…"><div id="palList"></div></div></div>
+<div id="toasts"></div>
+
+<script src="/web/icons.js"></script>
+<script src="/web/md.js"></script>
+<script src="/web/sound.js"></script>
+<script src="/web/fx.js"></script>
+<script src="/web/comet.js"></script>
+<script src="/web/voice.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>
